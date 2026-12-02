@@ -19,7 +19,7 @@ window.MENU = {
   },
   categories: [
     {
-      id: "pizza", ar: "بيتزا", en: "Pizza", icon: "🍕", img: "cat-pizza.jpg",
+      id: "pizza", ar: "بيتزا", en: "Pizza", icon: "🍕", img: "cat-pizza.webp",
       sizes: ["S", "M", "L", "XL"],
       extras: [
         { ar: "إضافة جبنة", en: "Extra cheese", p: [5, 8, 10, 12] },
@@ -70,7 +70,7 @@ window.MENU = {
       ]
     },
     {
-      id: "pasta", ar: "باستا ولازانيا", en: "Pasta & Lasagna", icon: "🍝", img: "cat-pasta.jpg",
+      id: "pasta", ar: "باستا ولازانيا", en: "Pasta & Lasagna", icon: "🍝", img: "cat-pasta.webp",
       sizes: [""],
       extras: [{ ar: "إضافة دجاج (للفيتوتشيني)", en: "Add chicken (Fettuccine)", p: [5] }],
       groups: [{ items: [
@@ -80,7 +80,7 @@ window.MENU = {
       ]}]
     },
     {
-      id: "sandwiches", ar: "ساندويشات", en: "Sandwiches", icon: "🍔", img: "cat-sandwiches.jpg",
+      id: "sandwiches", ar: "ساندويشات", en: "Sandwiches", icon: "🍔", img: "cat-sandwiches.webp",
       sizes: [""],
       note: { ar: "جميع الساندويشات تقدم مع بطاطا مقلية", en: "All sandwiches served with french fries" },
       extras: [{ ar: "إضافة جبنة", en: "Extra cheese", p: [3] }],
@@ -101,7 +101,7 @@ window.MENU = {
       ]}]
     },
     {
-      id: "appetizers", ar: "مقبلات", en: "Appetizers", icon: "🍗", img: "cat-appetizers.jpg",
+      id: "appetizers", ar: "مقبلات", en: "Appetizers", icon: "🍗", img: "cat-appetizers.webp",
       sizes: [""],
       groups: [{ items: [
         { ar: "أجنحة دجاج", en: "Chicken Wings", dAr: "8 قطع", dEn: "8 pcs", p: [18] },
@@ -113,7 +113,7 @@ window.MENU = {
       ]}]
     },
     {
-      id: "potato", ar: "بطاطا", en: "Potato", icon: "🍟", img: "cat-potato.jpg",
+      id: "potato", ar: "بطاطا", en: "Potato", icon: "🍟", img: "cat-potato.webp",
       sizes: ["S", "L"],
       extras: [{ ar: "إضافة جبنة", en: "Extra cheese", p: [5, 8] }],
       groups: [{ items: [
@@ -124,7 +124,7 @@ window.MENU = {
       ]}]
     },
     {
-      id: "salads", ar: "سلطات", en: "Salads", icon: "🥗", img: "cat-salads.jpg",
+      id: "salads", ar: "سلطات", en: "Salads", icon: "🥗", img: "cat-salads.webp",
       sizes: [""],
       groups: [{ items: [
         { ar: "سلطة سيزر مع دجاج", en: "Caesar Salad with Chicken", p: [30] },
@@ -137,7 +137,7 @@ window.MENU = {
       ]}]
     },
     {
-      id: "drinks", ar: "مشروبات باردة", en: "Cold Drinks", icon: "🥤", img: "cat-drinks.jpg",
+      id: "drinks", ar: "مشروبات باردة", en: "Cold Drinks", icon: "🥤", img: "cat-drinks.webp",
       sizes: ["S", "L"],
       groups: [{ items: [
         { ar: "كولا بأنواعها", en: "All Kinds of Cola", p: [3, 5] },
@@ -148,7 +148,7 @@ window.MENU = {
       ]}]
     },
     {
-      id: "sweets", ar: "حلويات", en: "Sweets", icon: "🍰", img: "cat-sweets.jpg",
+      id: "sweets", ar: "حلويات", en: "Sweets", icon: "🍰", img: "cat-sweets.webp",
       sizes: [""],
       message: { ar: "اسأل النادل عن الحلويات المتوفرة", en: "Ask the waiter about the available sweets" },
       groups: []
