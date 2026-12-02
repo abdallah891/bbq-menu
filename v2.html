@@ -48,7 +48,9 @@ bdi{unicode-bidi:isolate}
 
 /* ---------- screens & transition ---------- */
 .screen{display:none;min-height:100vh;min-height:100dvh}
-.screen.on{display:block}
+.screen.on{display:block;animation:enter .32s var(--ease) both}
+#welcome.on{animation:enter .32s var(--ease) both}
+@keyframes enter{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
 #wipe{position:fixed;inset:0;z-index:80;pointer-events:none;background:radial-gradient(circle,var(--gold) 0 30%,#c56a0b 60%,var(--bg) 61%);clip-path:circle(0 at var(--x,50%) var(--y,50%))}
 #wipe.go{animation:wipe .75s var(--ease) forwards}
 @keyframes wipe{0%{clip-path:circle(0 at var(--x) var(--y));opacity:1}50%{clip-path:circle(150% at var(--x) var(--y));opacity:1}100%{clip-path:circle(150% at var(--x) var(--y));opacity:0}}
@@ -239,7 +241,6 @@ bdi{unicode-bidi:isolate}
 <body>
 <div id="bricks"></div><div id="glow"></div>
 <canvas id="fx"></canvas><canvas id="burst"></canvas>
-<div id="wipe"></div>
 
 <div id="intro"><div><div class="pz"></div><div class="ld" id="ld">...</div></div></div>
 
@@ -272,7 +273,7 @@ bdi{unicode-bidi:isolate}
 <!-- Categories -->
 <section class="screen" id="cats">
   <header class="top">
-    <a class="back fx-tap" href="#/" data-snd="whoosh" aria-label="Home"><span>→</span></a>
+    <a class="back fx-tap" href="#/" data-snd="back" aria-label="Home"><span>→</span></a>
     <img src="logo.webp" alt="">
     <div class="t display"><span data-t="brand"></span><small class="tbl"></small></div>
     <div class="spacer"></div>
@@ -284,7 +285,7 @@ bdi{unicode-bidi:isolate}
 <!-- Menu -->
 <section class="screen" id="menu">
   <header class="top" id="menuTop">
-    <a class="back fx-tap" href="#/cats" data-snd="whoosh" aria-label="Back"><span>→</span></a>
+    <a class="back fx-tap" href="#/cats" data-snd="back" aria-label="Back"><span>→</span></a>
     <img src="logo.webp" alt="">
     <div class="t display"><span data-t="brand"></span><small class="tbl"></small></div>
     <div class="spacer"></div>
@@ -336,7 +337,8 @@ function noise(dur,f1,f2,vol,q,delay){ var a=ac(); if(!a||muted) return; var t=a
 var SFX={
   pop:function(){tone(620,180,.14,"sine",.35)},
   tick:function(){tone(1500,1100,.05,"triangle",.18)},
-  whoosh:function(){noise(.45,300,3200,.32,.8)},
+  whoosh:function(){[784,988,1319].forEach(function(f,i){tone(f,f*1.02,.13,"triangle",.2,i*.05)});tone(2637,2637,.18,"sine",.06,.15)},
+  back:function(){tone(1047,1047,.1,"triangle",.18);tone(1319,1319,.16,"triangle",.18,.07)},
   open:function(){tone(300,900,.18,"sine",.28);tone(600,1400,.16,"sine",.16,.07)},
   close:function(){tone(800,250,.18,"sine",.25)},
   toggle:function(on){on?(tone(700,1200,.08,"square",.08),tone(1200,1600,.08,"sine",.12,.05)):tone(900,500,.1,"sine",.15)},
@@ -346,7 +348,7 @@ var SFX={
   chime:function(){[523,659,784,1047].forEach(function(f,i){tone(f,f,.5,"sine",.18,i*.09)})},
   section:function(){tone(440,660,.09,"sine",.12)},
   lang:function(){tone(500,1000,.12,"sine",.2);tone(1000,500,.12,"sine",.12,.1)},
-  boom:function(){tone(160,50,.35,"sine",.45);noise(.3,800,200,.15,.7)}
+  boom:function(){tone(500,1100,.09,"sine",.3);[1047,1319,1568,2093].forEach(function(f,i){tone(f,f,.14,"triangle",.16,.06+i*.045)})}
 };
 function sfx(n,arg){ if(muted) return; try{SFX[n]&&SFX[n](arg)}catch(e){} if(navigator.vibrate&&n!=="section") try{navigator.vibrate(n==="boom"?20:8)}catch(e){} }
 
@@ -485,8 +487,8 @@ document.addEventListener("click",function(e){
   if((t=e.target.closest(".cat"))){
     e.preventDefault(); var id=t.getAttribute("data-cat"), r=t.querySelector(".disc").getBoundingClientRect();
     t.classList.remove("hit"); void t.offsetWidth; t.classList.add("hit"); sfx("boom"); burst(r.left+r.width/2,r.top+r.height/2,26,["🍕","🧀","🌶️","🍅","✨"][Math.random()*5|0]);
-    setTimeout(function(){ go("#/menu/"+id, r.left+r.width/2, r.top+r.height/2); },260); return; }
-  if((t=e.target.closest("a[href^='#/']"))){ e.preventDefault(); sfx(t.getAttribute("data-snd")||"whoosh"); var rr=t.getBoundingClientRect(); go(t.getAttribute("href"), rr.left+rr.width/2, rr.top+rr.height/2); return; }
+    setTimeout(function(){ go("#/menu/"+id); },140); return; }
+  if((t=e.target.closest("a[href^='#/']"))){ e.preventDefault(); sfx(t.getAttribute("data-snd")||"whoosh"); go(t.getAttribute("href")); return; }
   if((t=e.target.closest("a[href^='tel:']"))){ sfx("pop"); return; }
 });
 $("#brsBtn").onclick=function(){ var o=$("#brs").classList.toggle("open"); $("#brsArr").textContent=o?"▴":"▾"; };
@@ -517,18 +519,14 @@ addEventListener("scroll",function(){
 },{passive:true});
 
 /* ================= ROUTER with circular wipe ================= */
-function go(hash,x,y){
-  if(location.hash===hash){ route(); return; }
-  var w=$("#wipe"); if(!RM){ w.style.setProperty("--x",(x||innerWidth/2)+"px"); w.style.setProperty("--y",(y||innerHeight/2)+"px"); w.classList.remove("go"); void w.offsetWidth; w.classList.add("go"); }
-  setTimeout(function(){ location.hash=hash; }, RM?0:330);
-}
+function go(hash){ if(location.hash===hash){ route(); return; } location.hash=hash; }
 function route(){
   closeItem(true);
   var parts=(location.hash||"#/").replace(/^#\/?/,"").split("/");
   ["welcome","cats","menu"].forEach(function(s){document.getElementById(s).classList.remove("on")});
   if(parts[0]==="cats"){ $("#cats").classList.add("on"); renderCats(); scrollTo(0,0); }
   else if(parts[0]==="menu"){ $("#menu").classList.add("on"); document.documentElement.style.setProperty("--tb",$("#menuTop").offsetHeight+"px");
-    activeId=null; requestAnimationFrame(function(){ jump(parts[1]||M.categories[0].id,false); }); setTimeout(function(){sfx("sizzle")},200); }
+    activeId=null; requestAnimationFrame(function(){ jump(parts[1]||M.categories[0].id,false); });  }
   else { $("#welcome").classList.add("on"); scrollTo(0,0); }
 }
 addEventListener("hashchange",route);
